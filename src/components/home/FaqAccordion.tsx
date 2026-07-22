@@ -59,7 +59,7 @@ export default function FaqAccordion() {
         <section className="relative overflow-hidden bg-[#FAFAF8] py-20 md:py-28">
             {/* Soft Ambient Background Orbs */}
             <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-                <div className="absolute left-1/2 top-0 h-[380px] w-[500px] -translate-x-1/2 rounded-full bg-[#14532D]/4 blur-3xl" />
+                <div className="absolute left-1/2 top-0 h-[380px] w-[500px] -translate-x-1/2 rounded-full bg-[#14532D]/3 blur-3xl" />
             </div>
 
             <div className="relative mx-auto max-w-4xl px-6 md:px-12">
@@ -85,11 +85,10 @@ export default function FaqAccordion() {
                         return (
                             <div
                                 key={faq.id}
-                                className={`group overflow-hidden rounded-2xl border transition-all duration-300 ${
-                                    isOpen
-                                        ? "border-[#14532D]/30 bg-white shadow-md ring-1 ring-[#14532D]/10"
-                                        : "border-[#14532D]/10 bg-white/70 hover:border-[#14532D]/20 hover:bg-white"
-                                }`}
+                                className={`group overflow-hidden rounded-2xl border transition-all duration-300 ${isOpen
+                                    ? "border-[#14532D]/30 bg-white shadow-md ring-1 ring-[#14532D]/10"
+                                    : "border-[#14532D]/10 bg-white/70 hover:border-[#14532D]/20 hover:bg-white"
+                                    }`}
                             >
                                 <button
                                     onClick={() => toggleFaq(faq.id)}
@@ -102,11 +101,10 @@ export default function FaqAccordion() {
                                     <motion.div
                                         animate={{ rotate: isOpen ? 180 : 0 }}
                                         transition={{ duration: 0.25, ease: "easeInOut" }}
-                                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
-                                            isOpen
-                                                ? "bg-[#14532D] text-white"
-                                                : "bg-[#14532D]/8 text-[#14532D] group-hover:bg-[#14532D]/15"
-                                        }`}
+                                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${isOpen
+                                            ? "bg-[#14532D] text-white"
+                                            : "bg-[#14532D]/8 text-[#14532D] group-hover:bg-[#14532D]/15"
+                                            }`}
                                     >
                                         <svg
                                             className="h-4 w-4"

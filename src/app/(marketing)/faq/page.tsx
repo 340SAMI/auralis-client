@@ -1,7 +1,15 @@
+import FaqAccordion from "@/components/home/FaqAccordion";
+
+export const metadata = {
+    title: "FAQ — Auralis",
+    description:
+        "Everything you need to know about planning trips with Auralis — budget accuracy, itinerary editing, exports, and pricing.",
+};
+
 export default function FaqPage() {
-  return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-2xl font-bold text-[#14532D]">FAQ — coming soon</h1>
-    </main>
-  );
+    return (
+        <main className="min-h-screen bg-[#FAFAF8]">
+            <FaqAccordion />
+        </main>
+    );
 }
