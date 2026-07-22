@@ -2,6 +2,8 @@ import FeaturedDestinations from "@/components/destinations/destinations";
 import Hero from "@/components/home/Hero";
 import HowItWorks from "@/components/Works/HowitWorks";
 import StatsSection from "@/components/home/StatsSection";
+import Testimonials from "@/components/home/Testimonials";
+import FaqAccordion from "@/components/home/FaqAccordion";
 
 export const metadata = {
   title: "Auralis — AI-Powered Travel Planning",
@@ -16,6 +18,8 @@ export default function HomePage() {
       <FeaturedDestinations />
       <HowItWorks />
       <StatsSection />
+      <Testimonials />
+      <FaqAccordion />
     </main>
   );
 }
