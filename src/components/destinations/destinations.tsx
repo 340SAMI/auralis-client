@@ -21,8 +21,8 @@ export default async function FeaturedDestinations() {
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
                 {SAMPLE_DESTINATIONS.map((dest) => (
                     <DestinationCard
-                        key={dest.id}
-                        id={dest.id}
+                        key={dest._id}
+                        _id={dest._id}
                         title={dest.title}
                         city={dest.location?.city}
                         country={dest.location?.country}

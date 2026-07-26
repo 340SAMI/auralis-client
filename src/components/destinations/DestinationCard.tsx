@@ -3,9 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ActivityLevel, TravelerType } from "@/types";
 
 export interface DestinationCardProps {
-  id: string;
+  id?: string;
+  _id?: string;
   title?: string;
   name?: string;
   city?: string;
@@ -25,11 +27,14 @@ export interface DestinationCardProps {
   rating?: number;
   emoji?: string;
   slug?: string;
+  activityLevel?: ActivityLevel;
+  bestFor?: TravelerType[];
   className?: string;
 }
 
 export default function DestinationCard({
   id,
+  _id,
   title,
   name,
   city,
@@ -45,10 +50,13 @@ export default function DestinationCard({
   rating = 4.8,
   emoji,
   slug,
+  activityLevel,
+  bestFor,
   className = "",
 }: DestinationCardProps) {
   const [isSaved, setIsSaved] = useState(false);
 
+  const destinationId = _id || id || "";
   const displayCity = city || location?.city || name || "";
   const displayCountry = country || location?.country || "";
   const displayTitle = title || name || (displayCity ? `${displayCity}, ${displayCountry}` : "Destination");
@@ -60,42 +68,50 @@ export default function DestinationCard({
 
   const budget = avgBudgetPerDay ?? averageDailyCostUSD;
   const displayTags = (tags && tags.length > 0 ? tags : categories) || [];
-  const destinationHref = `/destinations/${slug || id}`;
+  const destinationHref = `/destinations/${slug || destinationId}`;
 
   return (
     <div
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[#14532D]/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#14532D]/10 ${className}`}
+      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[#14532D]/10 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#14532D]/10 ${className}`}
     >
       {/* ── Image container ── */}
-      <div className="relative h-48 w-full overflow-hidden bg-[#14532D]/5 sm:h-56">
+      <div className="relative h-48 w-full overflow-hidden bg-[#14532D]/5 sm:h-52">
         <Image
           src={displayImage}
           alt={displayTitle}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
         {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
 
-        {/* Top Badges: Emoji / Rating / Bookmark */}
+        {/* Top Badges: Emoji / Rating / ActivityLevel / Bookmark */}
         <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
-          {emoji ? (
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-base shadow-sm backdrop-blur-md">
-              {emoji}
-            </span>
-          ) : rating ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#1F2320] shadow-sm backdrop-blur-md">
-              <svg
-                className="h-3.5 w-3.5 text-amber-500 fill-amber-500"
-                viewBox="0 0 20 20"
-              >
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-              {rating.toFixed(1)}
-            </span>
-          ) : <div />}
+          <div className="flex items-center gap-1.5">
+            {emoji ? (
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-base shadow-xs backdrop-blur-md">
+                {emoji}
+              </span>
+            ) : rating ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#1F2320] shadow-xs backdrop-blur-md">
+                <svg
+                  className="h-3.5 w-3.5 fill-amber-500 text-amber-500"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                {rating.toFixed(1)}
+              </span>
+            ) : null}
+
+            {activityLevel && (
+              <span className="inline-flex items-center rounded-full bg-emerald-950/70 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 shadow-xs backdrop-blur-md capitalize">
+                {activityLevel}
+              </span>
+            )}
+          </div>
 
           <button
             type="button"
@@ -105,7 +121,7 @@ export default function DestinationCard({
               setIsSaved(!isSaved);
             }}
             aria-label="Save destination"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-[#1F2320] shadow-sm backdrop-blur-md transition-colors hover:bg-white active:scale-95"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-[#1F2320] shadow-xs backdrop-blur-md transition-colors hover:bg-white active:scale-95"
           >
             <svg
               className={`h-4 w-4 transition-colors ${
@@ -130,7 +146,7 @@ export default function DestinationCard({
           <p className="text-xs font-medium uppercase tracking-wider text-white/80">
             {displayCountry}
           </p>
-          <h3 className="line-clamp-1 text-lg font-bold drop-shadow-sm">
+          <h3 className="line-clamp-1 text-lg font-bold drop-shadow-xs">
             {displayCity || displayTitle}
           </h3>
         </div>
@@ -138,16 +154,29 @@ export default function DestinationCard({
 
       {/* ── Details section ── */}
       <div className="flex flex-1 flex-col justify-between p-4">
-        {/* Rating and Tags */}
+        {/* Rating, Tags and BestFor Badge */}
         <div>
           {displayTags.length > 0 && (
-            <div className="mb-3 flex flex-wrap gap-1.5">
+            <div className="mb-2 flex flex-wrap gap-1.5">
               {displayTags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
                   className="rounded-full bg-[#14532D]/6 px-2.5 py-0.5 text-[11px] font-medium text-[#14532D]"
                 >
                   {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {bestFor && bestFor.length > 0 && (
+            <div className="mb-2 flex flex-wrap gap-1">
+              {bestFor.slice(0, 2).map((bf) => (
+                <span
+                  key={bf}
+                  className="rounded-full border border-amber-500/30 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700 capitalize"
+                >
+                  {bf}
                 </span>
               ))}
             </div>

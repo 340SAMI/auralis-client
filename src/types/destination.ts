@@ -25,6 +25,16 @@ export type DestinationCategory =
 
 export type BudgetLevel = "budget" | "moderate" | "luxury" | "ultra-luxury";
 
+export type ActivityLevel = "relaxed" | "moderate" | "active" | "strenuous";
+
+export type TravelerType =
+  | "solo"
+  | "couples"
+  | "families"
+  | "friends-group"
+  | "backpackers"
+  | "luxury-travelers";
+
 export interface GeoCoordinates {
   latitude: number;
   longitude: number;
@@ -62,7 +72,7 @@ export interface DestinationLocation {
 }
 
 export interface Destination {
-  id: string;
+  _id?: string;
   slug?: string;
   name?: string;
   title?: string;
@@ -100,7 +110,7 @@ export interface Destination {
 
 export type DestinationSummary = Pick<
   Destination,
-  | "id"
+  | "_id"
   | "slug"
   | "name"
   | "title"
@@ -126,6 +136,10 @@ export interface DestinationFilterParams {
   categories?: DestinationCategory[];
   budgetLevel?: BudgetLevel[];
   minRating?: number;
+  minDuration?: number;              // NEW
+  maxDuration?: number;              // NEW
+  activityLevel?: ActivityLevel[];   // NEW
+  bestFor?: TravelerType[];          // NEW
   sortBy?: "popular" | "rating" | "name" | "cost_asc" | "cost_desc";
   page?: number;
   limit?: number;

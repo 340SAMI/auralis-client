@@ -2,7 +2,7 @@ import type { Destination } from "@/types/destination";
 
 export const SAMPLE_DESTINATIONS: Destination[] = [
   {
-    id: "kyoto-japan",
+    _id: "kyoto-japan",
     slug: "kyoto-japan",
     name: "Kyoto",
     title: "Kyoto — Cultural Heart of Japan",
@@ -38,7 +38,7 @@ export const SAMPLE_DESTINATIONS: Destination[] = [
     isTrending: true,
   },
   {
-    id: "santorini-greece",
+    _id: "santorini-greece",
     slug: "santorini-greece",
     name: "Santorini",
     title: "Santorini — Aegean Sunset Island",
@@ -73,7 +73,7 @@ export const SAMPLE_DESTINATIONS: Destination[] = [
     isTrending: true,
   },
   {
-    id: "patagonia-argentina",
+    _id: "patagonia-argentina",
     slug: "patagonia-argentina",
     name: "Patagonia",
     title: "Patagonia — Glaciers & Wild Peaks",
@@ -108,7 +108,7 @@ export const SAMPLE_DESTINATIONS: Destination[] = [
     isTrending: false,
   },
   {
-    id: "marrakech-morocco",
+    _id: "marrakech-morocco",
     slug: "marrakech-morocco",
     name: "Marrakech",
     title: "Marrakech — Red City Oasis",
@@ -142,7 +142,7 @@ export const SAMPLE_DESTINATIONS: Destination[] = [
     isTrending: true,
   },
   {
-    id: "bali-indonesia",
+    _id: "bali-indonesia",
     slug: "bali-indonesia",
     name: "Bali",
     title: "Bali — Island of Gods & Rice Terraces",
@@ -176,7 +176,7 @@ export const SAMPLE_DESTINATIONS: Destination[] = [
     isTrending: true,
   },
   {
-    id: "reykjavik-iceland",
+    _id: "reykjavik-iceland",
     slug: "reykjavik-iceland",
     name: "Reykjavik",
     title: "Reykjavik — Northern Lights & Geysers",

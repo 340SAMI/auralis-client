@@ -7,7 +7,7 @@ if (!MONGO_URI) throw new Error("MONGO_DB_URI environment variable is not set");
 
 const client = new MongoClient(MONGO_URI);
 
-const db = client.db();
+const db = client.db("Auralis");
 
 export const auth = betterAuth({
     emailAndPassword: {
