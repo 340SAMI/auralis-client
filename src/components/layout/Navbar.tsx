@@ -65,12 +65,46 @@ export default function Navbar() {
                 } bg-[#FAFAF8]/95 backdrop-blur border-b border-[#14532D]/10`}
         >
             <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-                {/* Wordmark */}
                 <Link
                     href="/"
-                    className="font-[family-name:var(--font-fraunces)] text-xl tracking-tight text-[#14532D]"
+                    className="group flex items-center gap-2 font-[family-name:var(--font-fraunces)] text-xl font-bold tracking-tight text-[#14532D]"
                 >
-                    Auralis
+                    <svg
+                        className="h-6 w-6 text-[#14532D] transition-transform duration-300 group-hover:scale-110"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        {/* A beautiful abstract compass/mountain travel symbol */}
+                        <path
+                            d="M12 2L2 22H22L12 2Z"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinejoin="round"
+                            className="transition-colors group-hover:stroke-[#F97316]"
+                        />
+                        <path
+                            d="M12 2V12"
+                            stroke="#F97316"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                        />
+                        <path
+                            d="M12 12L7 17"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                        />
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="1.5"
+                            fill="#F97316"
+                        />
+                    </svg>
+                    <span className="bg-gradient-to-r from-[#14532D] via-[#14532D] to-[#F97316] bg-clip-text text-transparent">
+                        Auralis
+                    </span>
                 </Link>
 
                 {/* Desktop links */}

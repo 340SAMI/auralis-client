@@ -1,15 +1,24 @@
 import { Destination } from "@/types";
 import DestinationCard from "./DestinationCard";
-import { SAMPLE_DESTINATIONS } from "./sampleDestinations";
+import { fetchDestinations } from "@/lib/api/Destination";
 
-
-// Server component — fetches directly, no client state needed for a static featured list
+// Server component — fetches directly from the database
 async function getFeaturedDestinations(): Promise<Destination[]> {
-    return SAMPLE_DESTINATIONS;
+    try {
+        const result = await fetchDestinations({ limit: 4, sortBy: "popular" });
+        return result.data || [];
+    } catch (err) {
+        console.error("Failed to fetch featured destinations:", err);
+        return [];
+    }
 }
 
 export default async function FeaturedDestinations() {
     const destinations = await getFeaturedDestinations();
+
+    if (destinations.length === 0) {
+        return null;
+    }
 
     return (
         <section className="px-8 py-10 w-[80%] mx-auto md:px-12">
@@ -19,9 +28,9 @@ export default async function FeaturedDestinations() {
             </h2>
 
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                {SAMPLE_DESTINATIONS.map((dest) => (
+                {destinations.map((dest) => (
                     <DestinationCard
-                        key={dest._id}
+                        key={dest._id || dest.slug || dest.title}
                         _id={dest._id}
                         title={dest.title}
                         city={dest.location?.city}

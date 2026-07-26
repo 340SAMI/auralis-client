@@ -28,9 +28,43 @@ export default function Footer() {
           <div className="max-w-xs">
             <Link
               href="/"
-              className="font-[family-name:var(--font-fraunces)] text-2xl tracking-tight text-[#14532D]"
+              className="group flex items-center gap-2 font-[family-name:var(--font-fraunces)] text-2xl font-bold tracking-tight text-[#14532D]"
             >
-              Auralis
+              <svg
+                className="h-7 w-7 text-[#14532D] transition-transform duration-300 group-hover:scale-110"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 2L2 22H22L12 2Z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                  className="transition-colors group-hover:stroke-[#F97316]"
+                />
+                <path
+                  d="M12 2V12"
+                  stroke="#F97316"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M12 12L7 17"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="1.5"
+                  fill="#F97316"
+                />
+              </svg>
+              <span className="bg-gradient-to-r from-[#14532D] via-[#14532D] to-[#F97316] bg-clip-text text-transparent">
+                Auralis
+              </span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-[#1F2320]/60">
               Plan smarter trips with AI-powered itineraries, curated

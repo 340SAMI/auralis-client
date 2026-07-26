@@ -101,6 +101,9 @@ export interface Destination {
   languages?: string[];
   timeZone?: string;
   bestTimeToVisit?: string;
+  durationDays?: number;
+  activityLevel?: ActivityLevel;
+  bestFor?: TravelerType[];
   highlights?: Attraction[];
   isFeatured?: boolean;
   isTrending?: boolean;
